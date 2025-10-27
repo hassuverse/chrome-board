@@ -12,7 +12,7 @@ export const mockTasks = [
     projectId: '1',
     priority: 'high',
     deadline: '2025-07-25',
-    completed: false,
+    status: 'todo',
     createdAt: '2025-07-15'
   },
   {
@@ -22,7 +22,7 @@ export const mockTasks = [
     projectId: '1',
     priority: 'medium',
     deadline: '2025-07-22',
-    completed: false,
+    status: 'in-progress',
     createdAt: '2025-07-14'
   },
   {
@@ -32,7 +32,7 @@ export const mockTasks = [
     projectId: '1',
     priority: 'low',
     deadline: '2025-07-28',
-    completed: true,
+    status: 'done',
     createdAt: '2025-07-10'
   },
   {
@@ -42,7 +42,7 @@ export const mockTasks = [
     projectId: '2',
     priority: 'medium',
     deadline: '2025-07-20',
-    completed: false,
+    status: 'todo',
     createdAt: '2025-07-16'
   },
   {
@@ -52,7 +52,7 @@ export const mockTasks = [
     projectId: '2',
     priority: 'low',
     deadline: '2025-07-30',
-    completed: false,
+    status: 'todo',
     createdAt: '2025-07-15'
   },
   {
@@ -62,7 +62,7 @@ export const mockTasks = [
     projectId: '3',
     priority: 'high',
     deadline: '2025-07-27',
-    completed: false,
+    status: 'in-progress',
     createdAt: '2025-07-12'
   },
   {
@@ -72,7 +72,7 @@ export const mockTasks = [
     projectId: '3',
     priority: 'medium',
     deadline: '2025-07-24',
-    completed: false,
+    status: 'in-progress',
     createdAt: '2025-07-13'
   },
   {
@@ -82,7 +82,7 @@ export const mockTasks = [
     projectId: '1',
     priority: 'high',
     deadline: '2025-07-21',
-    completed: false,
+    status: 'todo',
     createdAt: '2025-07-17'
   },
   {
@@ -92,7 +92,7 @@ export const mockTasks = [
     projectId: '2',
     priority: 'high',
     deadline: '2025-07-23',
-    completed: true,
+    status: 'done',
     createdAt: '2025-07-11'
   },
   {
@@ -102,7 +102,7 @@ export const mockTasks = [
     projectId: '1',
     priority: 'medium',
     deadline: '2025-07-26',
-    completed: false,
+    status: 'todo',
     createdAt: '2025-07-16'
   }
 ];
@@ -115,16 +115,17 @@ export const getTasksByProject = (projectId) => {
   return mockTasks.filter(t => t.projectId === projectId);
 };
 
-export const getTaskStats = () => {
-  const total = mockTasks.length;
-  const completed = mockTasks.filter(t => t.completed).length;
-  const pending = total - completed;
-  const highPriority = mockTasks.filter(t => t.priority === 'high' && !t.completed).length;
-  const overdue = mockTasks.filter(t => {
+export const getTaskStats = (tasks) => {
+  const total = tasks.length;
+  const todo = tasks.filter(t => t.status === 'todo').length;
+  const inProgress = tasks.filter(t => t.status === 'in-progress').length;
+  const done = tasks.filter(t => t.status === 'done').length;
+  const highPriority = tasks.filter(t => t.priority === 'high' && t.status !== 'done').length;
+  const overdue = tasks.filter(t => {
     const deadline = new Date(t.deadline);
     const today = new Date();
-    return deadline < today && !t.completed;
+    return deadline < today && t.status !== 'done';
   }).length;
   
-  return { total, completed, pending, highPriority, overdue };
+  return { total, todo, inProgress, done, highPriority, overdue };
 };
