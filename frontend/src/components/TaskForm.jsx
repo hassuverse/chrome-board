@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
 
-const TaskForm = ({ isOpen, onClose, onSubmit, projects }) => {
+const TaskForm = ({ isOpen, onClose, onSubmit, projects, editTask = null }) => {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -20,7 +20,15 @@ const TaskForm = ({ isOpen, onClose, onSubmit, projects }) => {
   });
 
   useEffect(() => {
-    if (isOpen) {
+    if (editTask) {
+      setFormData({
+        title: editTask.title,
+        description: editTask.description || '',
+        projectId: editTask.projectId,
+        priority: editTask.priority,
+        deadline: new Date(editTask.deadline)
+      });
+    } else if (isOpen) {
       setFormData({
         title: '',
         description: '',
@@ -29,7 +37,7 @@ const TaskForm = ({ isOpen, onClose, onSubmit, projects }) => {
         deadline: new Date()
       });
     }
-  }, [isOpen, projects]);
+  }, [isOpen, editTask, projects]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -53,7 +61,7 @@ const TaskForm = ({ isOpen, onClose, onSubmit, projects }) => {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Create New Task</DialogTitle>
+          <DialogTitle>{editTask ? 'Edit Task' : 'Create New Task'}</DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -147,7 +155,7 @@ const TaskForm = ({ isOpen, onClose, onSubmit, projects }) => {
               Cancel
             </Button>
             <Button type="submit" className="flex-1">
-              Create Task
+              {editTask ? 'Update Task' : 'Create Task'}
             </Button>
           </div>
         </form>

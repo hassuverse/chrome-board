@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDrag } from 'react-dnd';
 import { Badge } from './ui/badge';
-import { Calendar, Flag, Trash2, GripVertical } from 'lucide-react';
+import { Calendar, Flag, Trash2, GripVertical, Edit } from 'lucide-react';
 import { Button } from './ui/button';
 
 const priorityConfig = {
@@ -10,7 +10,7 @@ const priorityConfig = {
   low: { color: 'bg-blue-100 text-blue-700 border-blue-200' }
 };
 
-const DraggableTask = ({ task, project, onDelete }) => {
+const DraggableTask = ({ task, project, onDelete, onEdit }) => {
   const [{ isDragging }, drag] = useDrag(() => ({
     type: 'TASK',
     item: { id: task.id, status: task.status },
@@ -69,14 +69,30 @@ const DraggableTask = ({ task, project, onDelete }) => {
           </div>
         </div>
         
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 w-7 p-0 opacity-0 group-hover:opacity-100 transition-opacity"
-          onClick={() => onDelete(task.id)}
-        >
-          <Trash2 className="w-3.5 h-3.5 text-red-500" />
-        </Button>
+        <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-7 w-7 p-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              onEdit(task);
+            }}
+          >
+            <Edit className="w-3.5 h-3.5 text-blue-500" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-7 w-7 p-0"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(task.id);
+            }}
+          >
+            <Trash2 className="w-3.5 h-3.5 text-red-500" />
+          </Button>
+        </div>
       </div>
     </div>
   );

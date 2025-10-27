@@ -24,7 +24,7 @@ const columnConfig = {
   }
 };
 
-const DroppableColumn = ({ status, tasks, onDrop, onDeleteTask }) => {
+const DroppableColumn = ({ status, tasks, onDrop, onDeleteTask, onEditTask }) => {
   const [{ isOver }, drop] = useDrop(() => ({
     accept: 'TASK',
     drop: (item) => onDrop(item.id, status),
@@ -51,11 +51,11 @@ const DroppableColumn = ({ status, tasks, onDrop, onDeleteTask }) => {
       
       <div
         ref={drop}
-        className={`flex-1 ${config.color} p-2 rounded-b-lg transition-all duration-200 ${
+        className={`flex-1 ${config.color} p-2 rounded-b-lg transition-all duration-200 overflow-y-auto ${
           isOver ? 'ring-2 ring-blue-400 ring-opacity-50' : ''
         }`}
       >
-        <div className="space-y-2 min-h-[400px]">
+        <div className="space-y-2 min-h-[200px]">
           {tasks.length === 0 ? (
             <div className="flex items-center justify-center h-32 text-gray-400 text-xs">
               Drop tasks here
@@ -67,6 +67,7 @@ const DroppableColumn = ({ status, tasks, onDrop, onDeleteTask }) => {
                 task={task}
                 project={getProjectById(task.projectId)}
                 onDelete={onDeleteTask}
+                onEdit={onEditTask}
               />
             ))
           )}
