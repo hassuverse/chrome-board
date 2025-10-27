@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TaskFlow - Smart Task Manager",
+  "version": "1.0.0",
+  "description": "A clean, efficient task management extension for organizing projects, setting priorities, and tracking deadlines.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "logo192.png",
+      "48": "logo192.png",
+      "128": "logo192.png"
+    }
+  },
+  "icons": {
+    "16": "logo192.png",
+    "48": "logo192.png",
+    "128": "logo192.png"
+  },
+  "host_permissions": [
+    "http://localhost:8001/*",
+    "https://*/*"
+  ]
+}
